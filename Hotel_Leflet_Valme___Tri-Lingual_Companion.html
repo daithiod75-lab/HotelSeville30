@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hotel Leflet Valme — Dos Hermanas Tri-Lingual Guide</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Friendly Google Fonts supporting Latin + Japanese -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Fredoka', 'Noto Sans JP', 'sans-serif'],
+            sans: ['Inter', 'Noto Sans JP', 'sans-serif'],
+          },
+          colors: {
+            sun: { 50: '#FFFDF0', 100: '#FFF7CC', 200: '#FFEC99', 400: '#FFD43B', 500: '#FCC419', 600: '#F59F00' },
+            coral: { 50: '#FFF5F0', 100: '#FFE8DC', 400: '#FF875B', 500: '#FF6B35', 600: '#E8590C' },
+            sky: { 50: '#F0F9FF', 100: '#E0F2FE', 500: '#0EA5E9', 600: '#0284C7' },
+            mint: { 50: '#ECFDF5', 100: '#D1FAE5', 500: '#10B981', 600: '#059669' },
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans JP', sans-serif;
+      background: linear-gradient(135deg, #FFFDF0 0%, #F0F9FF 50%, #FFF5F0 100%);
+      background-attachment: fixed;
+    }
+    .font-display { font-family: 'Fredoka', 'Noto Sans JP', sans-serif; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .card-pop { transition: transform 0.18s ease, box-shadow 0.18s ease; }
+    .card-pop:hover { transform: translateY(-2px); box-shadow: 0 12px 24px -8px rgba(14, 165, 233, 0.18); }
+  </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+  <!-- Toast Notification (replaces alert) -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white px-5 py-3 rounded-2xl shadow-xl text-sm font-medium opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2">
+    <span id="toast-icon">✅</span>
+    <span id="toast-msg">Copied!</span>
+  </div>
+
+  <!-- Top Navigation & Hero -->
+  <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-amber-100 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-white text-xl shadow-md">
+          ☀️
+        </div>
+        <div>
+          <h1 class="font-display text-lg sm:text-xl font-bold text-slate-900 leading-tight">Leflet Valme Companion</h1>
+          <p class="text-[11px] sm:text-xs text-slate-500 font-medium">Dos Hermanas, Sevilla · EN · ES · JP</p>
+        </div>
+      </div>
+
+      <!-- Language Selector -->
+      <div class="flex items-center bg-amber-50 p-1 rounded-2xl border border-amber-200">
+        <button data-lang="en" class="lang-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white text-orange-600 shadow-sm">🇬🇧 EN</button>
+        <button data-lang="es" class="lang-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-orange-600">🇪🇸 ES</button>
+        <button data-lang="jp" class="lang-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-orange-600">🇯🇵 JP</button>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="max-w-5xl mx-auto px-4 pb-2 flex gap-2 overflow-x-auto no-scrollbar">
+      <button data-tab="overview" class="tab-btn whitespace-nowrap px-4 py-2 rounded-2xl text-xs sm:text-sm font-semibold bg-orange-500 text-white shadow-sm transition-all">🏨 <span data-i18n="tabOverview">Overview</span></button>
+      <button data-tab="walking" class="tab-btn whitespace-nowrap px-4 py-2 rounded-2xl text-xs sm:text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-amber-50 transition-all">🚶 <span data-i18n="tabWalking">Walk & Maps</span></button>
+      <button data-tab="dining" class="tab-btn whitespace-nowrap px-4 py-2 rounded-2xl text-xs sm:text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-amber-50 transition-all">🍽️ <span data-i18n="tabDining">Easy Dining</span></button>
+      <button data-tab="phrases" class="tab-btn whitespace-nowrap px-4 py-2 rounded-2xl text-xs sm:text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-amber-50 transition-all">💬 <span data-i18n="tabPhrases">Phrases</span></button>
+      <button data-tab="translator" class="tab-btn whitespace-nowrap px-4 py-2 rounded-2xl text-xs sm:text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-amber-50 transition-all">✨ <span data-i18n="tabTranslator">Translator</span></button>
+      <button data-tab="currency" class="tab-btn whitespace-nowrap px-4 py-2 rounded-2xl text-xs sm:text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-amber-50 transition-all">💶 <span data-i18n="tabCurrency">EUR ⇄ JPY</span></button>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 space-y-6">
+
+    <!-- ==================== TAB 1: OVERVIEW ==================== -->
+    <section id="tab-overview" class="tab-panel space-y-6">
+      <!-- Friendly Welcome Banner -->
+      <div class="rounded-3xl bg-gradient-to-r from-amber-400 via-orange-400 to-rose-400 p-6 sm:p-8 text-white shadow-lg relative overflow-hidden">
+        <div class="relative z-10 max-w-2xl space-y-3">
+          <span class="inline-block bg-white/25 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-bold tracking-wide">
+            ★ 4.0 / 5 · 930+ Reviews · 3-Star Hotel
+          </span>
+          <h2 class="font-display text-2xl sm:text-4xl font-bold leading-tight">Hotel Leflet Valme</h2>
+          <p class="text-sm sm:text-base text-white/95 leading-relaxed" data-i18n="heroDesc">
+            A cozy, clean, and welcoming 3-star hotel in Dos Hermanas — just a 10–15 minute walk from the train station to Seville and right next to parks, cafes, and buses.
+          </p>
+          <div class="flex flex-wrap gap-2 pt-2">
+            <a href="https://www.google.com/maps/place//data=!4m2!3m1!1s0xd12704ea1e46855:0xe28f2e1ce7d4694b" target="_blank" rel="noopener" class="px-4 py-2 rounded-2xl bg-white text-orange-600 font-semibold text-xs sm:text-sm shadow hover:bg-amber-50 transition">
+              📍 <span data-i18n="openInMaps">Open in Google Maps</span>
+            </a>
+            <a href="tel:955679292" class="px-4 py-2 rounded-2xl bg-white/20 text-white font-semibold text-xs sm:text-sm border border-white/40 hover:bg-white/30 transition">
+              📞 +34 955 67 92 92
+            </a>
+          </div>
+        </div>
+        <div class="absolute -right-6 -bottom-6 text-[120px] opacity-20 select-none pointer-events-none">🏨</div>
+      </div>
+
+      <!-- Quick Facts Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-3xl p-5 border border-amber-100 shadow-sm card-pop">
+          <div class="text-2xl mb-2">📍</div>
+          <h3 class="font-display font-bold text-slate-900 text-sm" data-i18n="factAddressTitle">Address</h3>
+          <p class="text-xs text-slate-600 mt-1">Av. de la Libertad, 6, 41703 Dos Hermanas, Sevilla</p>
+        </div>
+        <div class="bg-white rounded-3xl p-5 border border-sky-100 shadow-sm card-pop">
+          <div class="text-2xl mb-2">🚆</div>
+          <h3 class="font-display font-bold text-slate-900 text-sm" data-i18n="factTrainTitle">Train to Seville</h3>
+          <p class="text-xs text-slate-600 mt-1" data-i18n="factTrainDesc">~900m walk (12 min) to Dos Hermanas Station. Fast Cercanías train to Seville center!</p>
+        </div>
+        <div class="bg-white rounded-3xl p-5 border border-emerald-100 shadow-sm card-pop">
+          <div class="text-2xl mb-2">🕒</div>
+          <h3 class="font-display font-bold text-slate-900 text-sm" data-i18n="factHoursTitle">Reception & Times</h3>
+          <p class="text-xs text-slate-600 mt-1" data-i18n="factHoursDesc">24-hour front desk. Check-in from 12:00 PM · Check-out by 12:00 PM.</p>
+        </div>
+        <div class="bg-white rounded-3xl p-5 border border-rose-100 shadow-sm card-pop">
+          <div class="text-2xl mb-2">✨</div>
+          <h3 class="font-display font-bold text-slate-900 text-sm" data-i18n="factPerksTitle">Included Perks</h3>
+          <p class="text-xs text-slate-600 mt-1" data-i18n="factPerksDesc">Free Wi-Fi, free parking garage, A/C, bathtub, bar/restaurant & bus stop 1 min away.</p>
+        </div>
+      </div>
+
+      <!-- Local Environment Card -->
+      <div class="bg-white rounded-3xl p-6 border border-slate-100 shadow-sm space-y-3">
+        <h3 class="font-display text-xl font-bold text-slate-900 flex items-center gap-2">
+          <span>🌳</span> <span data-i18n="envTitle">About the Local Environment</span>
+        </h3>
+        <p class="text-sm text-slate-600 leading-relaxed" data-i18n="envBody">
+          Hotel Leflet Valme sits on a wide, accessible avenue (Avenida de la Libertad) on the calm edge of Dos Hermanas, only 12 km south of Seville. It is peaceful for sleeping, has a bus stop 1 minute away, and lets you stroll into the charming Andalusian town center in 7–15 minutes to enjoy parks, bakeries, tapas bars, and the train line.
+        </p>
+        <div class="flex flex-wrap gap-2 pt-2">
+          <span class="px-3 py-1 rounded-full bg-amber-50 text-amber-700 text-xs font-semibold border border-amber-200" data-i18n="tagCalm">Quiet & Safe</span>
+          <span class="px-3 py-1 rounded-full bg-sky-50 text-sky-700 text-xs font-semibold border border-sky-200" data-i18n="tagBus">Bus 1 min walk</span>
+          <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-semibold border border-emerald-200" data-i18n="tagPark">Parks nearby</span>
+          <span class="px-3 py-1 rounded-full bg-rose-50 text-rose-700 text-xs font-semibold border border-rose-200" data-i18n="tagSeville">15 min to Seville</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: WALK & MAPS ==================== -->
+    <section id="tab-walking" class="tab-panel hidden space-y-6">
+      <div class="bg-white rounded-3xl p-5 sm:p-6 border border-sky-100 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="font-display text-xl font-bold text-slate-900">🗺️ <span data-i18n="mapTitle">Interactive Area Map</span></h2>
+            <p class="text-xs text-slate-500" data-i18n="mapSubtitle">Centered on Hotel Leflet Valme & walking destinations in Dos Hermanas</p>
+          </div>
+          <div class="flex gap-2">
+            <button data-map="hotel" class="map-switch px-3 py-1.5 rounded-xl text-xs font-semibold bg-sky-500 text-white shadow-sm">🏨 Hotel</button>
+            <button data-map="train" class="map-switch px-3 py-1.5 rounded-xl text-xs font-semibold bg-sky-50 text-sky-700 hover:bg-sky-100">🚆 Train</button>
+            <button data-map="park" class="map-switch px-3 py-1.5 rounded-xl text-xs font-semibold bg-sky-50 text-sky-700 hover:bg-sky-100">🌳 Park</button>
+          </div>
+        </div>
+        <div class="w-full h-72 sm:h-96 rounded-2xl overflow-hidden border border-slate-200 bg-sky-50">
+          <iframe id="gmap-frame" class="w-full h-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            src="https://maps.google.com/maps?q=Hotel+Leflet+Valme+Dos+Hermanas+Spain&t=&z=16&ie=UTF8&iwloc=&output=embed">
+          </iframe>
+        </div>
+      </div>
+
+      <!-- Walking Destinations List -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Train Station -->
+        <div class="bg-white rounded-3xl p-5 border border-slate-100 shadow-sm card-pop flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-full bg-sky-100 text-sky-700 text-xs font-bold">🚶 ~12 min · 900m</span>
+              <span class="text-xl">🚆</span>
+            </div>
+            <h3 class="font-display font-bold text-lg text-slate-900 mt-2" data-i18n="walkTrainTitle">Dos Hermanas Train Station</h3>
+            <p class="text-xs text-slate-600 mt-1" data-i18n="walkTrainDesc">Direct Cercanías (C1) trains to Seville (San Bernardo & Santa Justa) in ~15–20 minutes. Flat, easy walk.</p>
+          </div>
+          <a href="https://www.google.com/maps/dir/?api=1&origin=Hotel+Leflet+Valme+Dos+Hermanas&destination=Estacion+de+tren+Dos+Hermanas+Spain&travelmode=walking" target="_blank" rel="noopener"
+             class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-2xl bg-sky-500 text-white text-xs font-semibold hover:bg-sky-600 transition">
+            🧭 <span data-i18n="walkingDirections">Walking Directions</span>
+          </a>
+        </div>
+
+        <!-- Parque de la Alquería -->
+        <div class="bg-white rounded-3xl p-5 border border-slate-100 shadow-sm card-pop flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold">🚶 ~15 min · 1.2km</span>
+              <span class="text-xl">🦆</span>
+            </div>
+            <h3 class="font-display font-bold text-lg text-slate-900 mt-2" data-i18n="walkParkTitle">Parque de la Alquería del Pilar</h3>
+            <p class="text-xs text-slate-600 mt-1" data-i18n="walkParkDesc">Beautiful historic park with ducks, fountains, shaded gardens, poet statues, and a neo-Mudéjar palace. Great for morning strolls!</p>
+          </div>
+          <a href="https://www.google.com/maps/dir/?api=1&origin=Hotel+Leflet+Valme+Dos+Hermanas&destination=Parque+de+la+Alqueria+del+Pilar+Dos+Hermanas&travelmode=walking" target="_blank" rel="noopener"
+             class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-2xl bg-emerald-500 text-white text-xs font-semibold hover:bg-emerald-600 transition">
+            🧭 <span data-i18n="walkingDirections">Walking Directions</span>
+          </a>
+        </div>
+
+        <!-- Town Center / Plaza del Arenal -->
+        <div class="bg-white rounded-3xl p-5 border border-slate-100 shadow-sm card-pop flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-700 text-xs font-bold">🚶 ~10 min · 750m</span>
+              <span class="text-xl">⛪</span>
+            </div>
+            <h3 class="font-display font-bold text-lg text-slate-900 mt-2" data-i18n="walkCenterTitle">Town Center & Local Shops</h3>
+            <p class="text-xs text-slate-600 mt-1" data-i18n="walkCenterDesc">Stroll into the lively center for pharmacies, bakeries, small boutiques, churches, and sunny outdoor plazas.</p>
+          </div>
+          <a href="https://www.google.com/maps/dir/?api=1&origin=Hotel+Leflet+Valme+Dos+Hermanas&destination=Plaza+del+Arenal+Dos+Hermanas&travelmode=walking" target="_blank" rel="noopener"
+             class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-2xl bg-amber-500 text-white text-xs font-semibold hover:bg-amber-600 transition">
+            🧭 <span data-i18n="walkingDirections">Walking Directions</span>
+          </a>
+        </div>
+
+        <!-- Bus Stop -->
+        <div class="bg-white rounded-3xl p-5 border border-slate-100 shadow-sm card-pop flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-full bg-rose-100 text-rose-700 text-xs font-bold">🚶 ~1 min · 80m</span>
+              <span class="text-xl">🚌</span>
+            </div>
+            <h3 class="font-display font-bold text-lg text-slate-900 mt-2" data-i18n="walkBusTitle">Bus Stop on Av. de la Libertad</h3>
+            <p class="text-xs text-slate-600 mt-1" data-i18n="walkBusDesc">Convenient local and intercity bus stop right outside the hotel for quick rides into town or towards Seville.</p>
+          </div>
+          <a href="https://www.google.com/maps/search/?api=1&query=bus+stop+Avenida+de+la+Libertad+6+Dos+Hermanas" target="_blank" rel="noopener"
+             class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-2xl bg-rose-500 text-white text-xs font-semibold hover:bg-rose-600 transition">
+            🧭 <span data-i18n="openInMaps">Open in Google Maps</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: EASY DINING ==================== -->
+    <section id="tab-dining" class="tab-panel hidden space-y-5">
+      <div class="bg-gradient-to-r from-emerald-50 to-sky-50 border border-emerald-200 rounded-3xl p-5 flex items-start gap-3">
+        <span class="text-2xl">💡</span>
+        <div>
+          <h2 class="font-display font-bold text-slate-900" data-i18n="diningTipTitle">Stress-Free Ordering Tip</h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-0.5" data-i18n="diningTipBody">
+            These nearby spots are friendly to visitors and have visual menus, familiar dishes, or very welcoming staff. You can also show the Japanese/Spanish phrases from the Phrases tab right on your phone!
+          </p>
+        </div>
+      </div>
+
+      <div id="dining-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- ==================== TAB 4: PHRASES & COMPLIMENTS ==================== -->
+    <section id="tab-phrases" class="tab-panel hidden space-y-5">
+      <!-- Category Pills -->
+      <div class="flex flex-wrap gap-2">
+        <button data-cat="hotel" class="cat-btn px-4 py-2 rounded-2xl text-xs sm:text-sm font-semibold bg-orange-500 text-white shadow-sm">🏨 Hotel</button>
+        <button data-cat="train" class="cat-btn px-4 py-2 rounded-2xl text-xs sm:text-sm font-semibold bg-white text-slate-600 border border-slate-200">🚆 Train</button>
+        <button data-cat="restaurant" class="cat-btn px-4 py-2 rounded-2xl text-xs sm:text-sm font-semibold bg-white text-slate-600 border border-slate-200">🍽️ Restaurant</button>
+        <button data-cat="shopping" class="cat-btn px-4 py-2 rounded-2xl text-xs sm:text-sm font-semibold bg-white text-slate-600 border border-slate-200">🛍️ Shops</button>
+        <button data-cat="compliments" class="cat-btn px-4 py-2 rounded-2xl text-xs sm:text-sm font-semibold bg-white text-rose-600 border border-rose-200">💖 Compliments</button>
+      </div>
+
+      <div id="phrases-container" class="space-y-3"></div>
+    </section>
+
+    <!-- ==================== TAB 5: LIVE TRANSLATOR ==================== -->
+    <section id="tab-translator" class="tab-panel hidden space-y-5">
+      <div class="bg-white rounded-3xl p-6 border border-amber-100 shadow-sm space-y-4">
+        <div>
+          <h2 class="font-display text-xl font-bold text-slate-900 flex items-center gap-2">
+            <span>✨</span> <span data-i18n="transTitle">Instant Tri-Lingual Translator</span>
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1" data-i18n="transSubtitle">
+            Type any sentence in English, Spanish, or Japanese — AI will translate it naturally into the other two languages with pronunciation tips!
+          </p>
+        </div>
+
+        <textarea id="trans-input" rows="3"
+          class="w-full rounded-2xl border border-slate-200 bg-slate-50 p-4 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400 focus:bg-white transition"
+          placeholder="Example: Excuse me, where is the nearest pharmacy? / すみません、一番近い薬局はどこですか？"></textarea>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="trans-btn" class="px-6 py-2.5 rounded-2xl bg-gradient-to-r from-orange-500 to-amber-500 text-white font-semibold text-sm shadow hover:opacity-95 transition flex items-center gap-2">
+            <span>🔄</span> <span data-i18n="transBtn">Translate to EN · ES · JP</span>
+          </button>
+          <button id="trans-clear" class="px-4 py-2.5 rounded-2xl bg-slate-100 text-slate-600 font-semibold text-xs hover:bg-slate-200 transition">Clear</button>
+        </div>
+
+        <div id="trans-loading" class="hidden text-sm text-orange-600 font-medium flex items-center gap-2 pt-2">
+          <span class="animate-spin inline-block">⏳</span> Translating...
+        </div>
+
+        <div id="trans-result" class="hidden grid grid-cols-1 md:grid-cols-3 gap-3 pt-2">
+          <div class="rounded-2xl bg-sky-50 border border-sky-200 p-4">
+            <div class="text-xs font-bold text-sky-700 mb-1">🇬🇧 English</div>
+            <p id="res-en" class="text-sm text-slate-800 font-medium"></p>
+          </div>
+          <div class="rounded-2xl bg-amber-50 border border-amber-200 p-4">
+            <div class="text-xs font-bold text-amber-700 mb-1">🇪🇸 Español</div>
+            <p id="res-es" class="text-sm text-slate-800 font-medium"></p>
+          </div>
+          <div class="rounded-2xl bg-rose-50 border border-rose-200 p-4">
+            <div class="text-xs font-bold text-rose-700 mb-1">🇯🇵 日本語</div>
+            <p id="res-jp" class="text-sm text-slate-800 font-medium"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: EUR ⇄ JPY EVALUATOR ==================== -->
+    <section id="tab-currency" class="tab-panel hidden space-y-5">
+      <div class="bg-white rounded-3xl p-6 border border-emerald-100 shadow-sm space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="font-display text-xl font-bold text-slate-900">💶 ⇄ 💴 <span data-i18n="currTitle">Euro / Yen Cost Evaluator</span></h2>
+            <p class="text-xs text-slate-500 mt-0.5" data-i18n="currRateNote">Rate: 1 EUR = 172.61 JPY (Dec 30, 2026) — you can edit it below anytime.</p>
+          </div>
+          <div class="flex items-center gap-2 bg-emerald-50 px-3 py-1.5 rounded-2xl border border-emerald-200">
+            <span class="text-xs font-semibold text-emerald-800">1 € =</span>
+            <input id="rate-input" type="number" step="0.01" value="172.61"
+              class="w-20 bg-white rounded-xl border border-emerald-200 px-2 py-1 text-xs font-bold text-emerald-900 text-center focus:outline-none focus:ring-2 focus:ring-emerald-400" />
+            <span class="text-xs font-semibold text-emerald-800">¥</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="bg-sky-50 border border-sky-200 rounded-3xl p-5 space-y-2">
+            <label class="text-xs font-bold text-sky-700 uppercase tracking-wide">🇪🇺 Euro (EUR €)</label>
+            <div class="flex items-center gap-2">
+              <span class="text-2xl font-bold text-sky-600">€</span>
+              <input id="eur-input" type="number" step="0.01" value="10"
+                class="w-full bg-white rounded-2xl border border-sky-200 px-4 py-3 text-2xl font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-400" />
+            </div>
+          </div>
+          <div class="bg-rose-50 border border-rose-200 rounded-3xl p-5 space-y-2">
+            <label class="text-xs font-bold text-rose-700 uppercase tracking-wide">🇯🇵 Japanese Yen (JPY ¥)</label>
+            <div class="flex items-center gap-2">
+              <span class="text-2xl font-bold text-rose-600">¥</span>
+              <input id="jpy-input" type="number" step="1" value="1726"
+                class="w-full bg-white rounded-2xl border border-rose-200 px-4 py-3 text-2xl font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-rose-400" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Presets -->
+        <div>
+          <p class="text-xs font-bold text-slate-500 mb-2" data-i18n="currPresets">Quick Local Price Presets:</p>
+          <div class="flex flex-wrap gap-2">
+            <button data-eur="1.60" class="preset-btn px-3 py-2 rounded-2xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-xs font-semibold text-amber-800">☕ Café (€1.60)</button>
+            <button data-eur="3.50" class="preset-btn px-3 py-2 rounded-2xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-xs font-semibold text-amber-800">🍺 Drink + Tapa (€3.50)</button>
+            <button data-eur="2.00" class="preset-btn px-3 py-2 rounded-2xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-xs font-semibold text-sky-800">🚆 Train Ticket (€2.00)</button>
+            <button data-eur="14.00" class="preset-btn px-3 py-2 rounded-2xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-xs font-semibold text-emerald-800">🍽️ Lunch Menu (€14)</button>
+            <button data-eur="75.00" class="preset-btn px-3 py-2 rounded-2xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-xs font-semibold text-rose-800">🏨 Hotel Night (€75)</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="text-center py-6 px-4 text-xs text-slate-400">
+    Made with ☀️ for your stay at Hotel Leflet Valme, Dos Hermanas · English · Español · 日本語
+  </footer>
+
+  <script>
+    // ---------- UI Translations ----------
+    const i18n = {
+      en: {
+        tabOverview: "Overview", tabWalking: "Walk & Maps", tabDining: "Easy Dining", tabPhrases: "Phrases", tabTranslator: "Translator", tabCurrency: "EUR ⇄ JPY",
+        heroDesc: "A cozy, clean, and welcoming 3-star hotel in Dos Hermanas — just a 10–15 minute walk from the train station to Seville and right next to parks, cafes, and buses.",
+        openInMaps: "Open in Google Maps",
+        factAddressTitle: "Address", factTrainTitle: "Train to Seville", factTrainDesc: "~900m walk (12 min) to Dos Hermanas Station. Fast Cercanías train to Seville center!",
+        factHoursTitle: "Reception & Times", factHoursDesc: "24-hour front desk. Check-in from 12:00 PM · Check-out by 12:00 PM.",
+        factPerksTitle: "Included Perks", factPerksDesc: "Free Wi-Fi, free parking garage, A/C, bathtub, bar/restaurant & bus stop 1 min away.",
+        envTitle: "About the Local Environment",
+        envBody: "Hotel Leflet Valme sits on a wide, accessible avenue (Avenida de la Libertad) on the calm edge of Dos Hermanas, only 12 km south of Seville. It is peaceful for sleeping, has a bus stop 1 minute away, and lets you stroll into the charming Andalusian town center in 7–15 minutes.",
+        tagCalm: "Quiet & Safe", tagBus: "Bus 1 min walk", tagPark: "Parks nearby", tagSeville: "15 min to Seville",
+        mapTitle: "Interactive Area Map", mapSubtitle: "Centered on Hotel Leflet Valme & walking destinations in Dos Hermanas",
+        walkTrainTitle: "Dos Hermanas Train Station", walkTrainDesc: "Direct Cercanías (C1) trains to Seville (San Bernardo & Santa Justa) in ~15–20 minutes. Flat, easy walk.",
+        walkParkTitle: "Parque de la Alquería del Pilar", walkParkDesc: "Beautiful historic park with ducks, fountains, shaded gardens, poet statues, and a neo-Mudéjar palace.",
+        walkCenterTitle: "Town Center & Local Shops", walkCenterDesc: "Stroll into the lively center for pharmacies, bakeries, small boutiques, churches, and sunny outdoor plazas.",
+        walkBusTitle: "Bus Stop on Av. de la Libertad", walkBusDesc: "Convenient local and intercity bus stop right outside the hotel for quick rides into town or towards Seville.",
+        walkingDirections: "Walking Directions",
+        diningTipTitle: "Stress-Free Ordering Tip", diningTipBody: "These nearby spots are friendly to visitors and have visual menus, familiar dishes, or very welcoming staff.",
+        transTitle: "Instant Tri-Lingual Translator", transSubtitle: "Type any sentence in English, Spanish, or Japanese — AI will translate it naturally into the other two languages!",
+        transBtn: "Translate to EN · ES · JP",
+        currTitle: "Euro / Yen Cost Evaluator", currRateNote: "Rate: 1 EUR = 172.61 JPY (Dec 30, 2026) — you can edit it below anytime.", currPresets: "Quick Local Price Presets:"
+      },
+      es: {
+        tabOverview: "Resumen", tabWalking: "Mapa y Paseos", tabDining: "Comer Fácil", tabPhrases: "Frases", tabTranslator: "Traductor", tabCurrency: "EUR ⇄ JPY",
+        heroDesc: "Un hotel de 3 estrellas acogedor, limpio y tranquilo en Dos Hermanas — a solo 10–15 minutos a pie de la estación de tren a Sevilla y muy cerca de parques y autobuses.",
+        openInMaps: "Abrir en Google Maps",
+        factAddressTitle: "Dirección", factTrainTitle: "Tren a Sevilla", factTrainDesc: "A ~900m a pie (12 min) de la estación de Dos Hermanas. Tren Cercanías rápido al centro de Sevilla.",
+        factHoursTitle: "Recepción y Horarios", factHoursDesc: "Recepción 24 horas. Entrada desde las 12:00 · Salida antes de las 12:00.",
+        factPerksTitle: "Servicios Incluidos", factPerksDesc: "Wi-Fi gratis, garaje gratuito, aire acondicionado, bañera, bar/restaurante y parada de bus a 1 min.",
+        envTitle: "Sobre el Entorno Local",
+        envBody: "El Hotel Leflet Valme está en una avenida amplia y tranquila (Av. de la Libertad), a solo 12 km al sur de Sevilla. Ideal para descansar, con parada de autobús a 1 minuto y el centro histórico a 7–15 minutos andando.",
+        tagCalm: "Tranquilo y Seguro", tagBus: "Bus a 1 min", tagPark: "Parques cerca", tagSeville: "15 min a Sevilla",
+        mapTitle: "Mapa Interactivo de la Zona", mapSubtitle: "Centrado en el Hotel Leflet Valme y lugares a pie en Dos Hermanas",
+        walkTrainTitle: "Estación de Tren de Dos Hermanas", walkTrainDesc: "Trenes Cercanías (C1) directos a Sevilla (San Bernardo y Santa Justa) en ~15–20 minutos.",
+        walkParkTitle: "Parque de la Alquería del Pilar", walkParkDesc: "Precioso parque histórico con patos, fuentes, jardines y palacio neomudéjar.",
+        walkCenterTitle: "Centro y Tiendas Locales", walkCenterDesc: "Pasea por el centro para encontrar farmacias, panaderías, tiendas y plazas soleadas.",
+        walkBusTitle: "Parada de Bus en Av. de la Libertad", walkBusDesc: "Cómoda parada de autobús justo al lado del hotel para moverte fácilmente.",
+        walkingDirections: "Cómo llegar a pie",
+        diningTipTitle: "Consejo para pedir sin dificultad", diningTipBody: "Estos sitios cercanos son muy amables con los visitantes y tienen menús visuales o platos fáciles de pedir.",
+        transTitle: "Traductor Instantáneo Trilingüe", transSubtitle: "Escribe cualquier frase en inglés, español o japonés y la IA la traducirá a los otros dos idiomas.",
+        transBtn: "Traducir a EN · ES · JP",
+        currTitle: "Calculadora Euro / Yen", currRateNote: "Cambio: 1 EUR = 172.61 JPY (30 dic 2026) — editable en cualquier momento.", currPresets: "Precios locales rápidos:"
+      },
+      jp: {
+        tabOverview: "概要", tabWalking: "地図・散歩", tabDining: "安心グルメ", tabPhrases: "会話集", tabTranslator: "翻訳機", tabCurrency: "EUR ⇄ JPY",
+        heroDesc: "ドス・エルマナスにある清潔で居心地の良い3つ星ホテル。セビージャ行き電車の駅まで徒歩10〜15分で、公園やカフェ、バス停もすぐ近くです。",
+        openInMaps: "Googleマップで開く",
+        factAddressTitle: "住所", factTrainTitle: "セビージャ行き電車", factTrainDesc: "ドス・エルマナス駅まで徒歩約900m（約12分）。近郊列車でセビージャ中心部へ直結！",
+        factHoursTitle: "フロント・時間", factHoursDesc: "24時間対応フロント。チェックイン 12:00〜 · チェックアウト 12:00まで。",
+        factPerksTitle: "設備・特典", factPerksDesc: "無料Wi-Fi、無料駐車場、エアコン、バスタブ、バー＆レストラン、バス停徒歩1分。",
+        envTitle: "ホテル周辺の環境",
+        envBody: "ホテルはセビージャの南12km、ドス・エルマナスの静かで広い通りに面しています。ぐっすり休める落ち着いた環境で、徒歩1分にバス停、徒歩7〜15分で街の中心部や公園へ気軽に散歩できます。",
+        tagCalm: "静かで安全", tagBus: "バス停徒歩1分", tagPark: "公園が近い", tagSeville: "セビージャ15分",
+        mapTitle: "インタラクティブ周辺地図", mapSubtitle: "ホテル・レフレト・バルメと徒歩圏内スポット",
+        walkTrainTitle: "ドス・エルマナス駅", walkTrainDesc: "セビージャ（サン・ベルナルド駅・サンタ・フスタ駅）行きの近郊列車（C1）が利用できます。",
+        walkParkTitle: "アルケリア・デル・ピラール公園", walkParkDesc: "アヒルや噴水、緑豊かな庭園、美しい宮殿がある人気の歴史公園。朝の散歩に最高です！",
+        walkCenterTitle: "中心街・地元ショップ", walkCenterDesc: "薬局、パン屋さん、雑貨店、教会、明るい広場などがあり、散歩しながら楽しめます。",
+        walkBusTitle: "バス停（リベルタ通り）", walkBusDesc: "ホテルのすぐ近くにある便利なバス停。市内やセビージャ方面への移動に役立ちます。",
+        walkingDirections: "徒歩ルートを見る",
+        diningTipTitle: "言葉の心配が少ないお店選び", diningTipBody: "写真メニューがあったり、日本人にも馴染みやすい料理がある、親切なお店を厳選しました。",
+        transTitle: "3言語 AIインスタント翻訳", transSubtitle: "英語・スペイン語・日本語のどれかで入力すると、他の2言語へ自然に翻訳します！",
+        transBtn: "EN・ES・JP に翻訳",
+        currTitle: "ユーロ ⇄ 円 換算ツール", currRateNote: "レート: 1 EUR = 172.61 JPY（2026年12月30日現在）— 自由に編集できます。", currPresets: "現地の目安金額（ワンタップ）:"
+      }
+    };
+
+    // ---------- Dining Data ----------
+    const diningSpots = [
+      {
+        name: "Mare Asian Food",
+        emoji: "🍜",
+        dist: "5 min walk (~350m)",
+        tag: "Easiest for Japanese speakers",
+        descEn: "Right near the hotel! Familiar Asian dishes, easy ordering, very comfortable if you want a break from Spanish menus.",
+        descEs: "Muy cerca del hotel. Platos asiáticos familiares y muy fáciles de pedir.",
+        descJp: "ホテルすぐ近く！馴染みのあるアジア料理なので、スペイン語のメニューに疲れた時にも安心です。",
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=Mare+Asian+Food+Dos+Hermanas"
+      },
+      {
+        name: "Bar Moli Dos Hermanas",
+        emoji: "☕",
+        dist: "9 min walk (~750m)",
+        tag: "Popular · Breakfast & Tapas",
+        descEn: "Super popular spot (4.5★, 5,400+ reviews). Open from early morning for coffee, toast, and casual tapas — easy to point and order.",
+        descEs: "Muy popular (4,5★). Abierto desde temprano para desayunos y tapas sencillas.",
+        descJp: "地元で大人気のカフェ＆バル（4.5★）。朝から営業していて、コーヒーやトースト、タパスを気軽に指差し注文できます。",
+        mapUrl: "https://www.google.com/maps/place//data=!4m2!3m1!1s0xd1270446b4c3629:0x4d1e580cbfdea1a0"
+      },
+      {
+        name: "Hostal El Emigrante Restaurant",
+        emoji: "🥩",
+        dist: "8 min walk (~600m)",
+        tag: "Very welcoming to foreigners",
+        descEn: "Top-rated (4.7★, 4,100+ reviews). Reviewers praise how wonderfully hospitable the staff are to foreign visitors. Amazing grilled meats!",
+        descEs: "Excelente valoración (4,7★). Muy hospitalarios con visitantes extranjeros y carnes espectaculares.",
+        descJp: "外国人観光客へのとても温かい接客で高評価（4.7★）の名店。お肉料理が絶品です。",
+        mapUrl: "https://www.google.com/maps/place//data=!4m2!3m1!1s0xd12705a95251cd7:0xaa5c754f34b84399"
+      },
+      {
+        name: "Taberna Mandrágora",
+        emoji: "🍤",
+        dist: "8 min walk (~600m)",
+        tag: "Cozy modern tapas",
+        descEn: "4.7★ rated cozy tavern on Av. de España. Great modern tapas (closed Mondays; check hours before walking).",
+        descEs: "Taberna acogedora con 4,7★ en Av. de España. Tapas modernas (cerrado los lunes).",
+        descJp: "Av. de España沿いの落ち着いたタベルナ（4.7★）。モダンなタパスが楽しめます（月曜定休）。",
+        mapUrl: "https://www.google.com/maps/place//data=!4m2!3m1!1s0xd12704449648769:0x133e35cfd3d16370"
+      },
+      {
+        name: "Mesón López",
+        emoji: "🥖",
+        dist: "2 min walk (~140m)",
+        tag: "Closest to Hotel!",
+        descEn: "Just around the corner from Leflet Valme! Great for a quick morning coffee or relaxed traditional meal.",
+        descEs: "A la vuelta del hotel. Perfecto para un café rápido o comida tradicional.",
+        descJp: "ホテルからわずか徒歩2分！朝のコーヒーや気楽なランチにとても便利です。",
+        mapUrl: "https://www.google.com/maps/place//data=!4m2!3m1!1s0xd12704faa2c0e1b:0x29471b0784910d01"
+      }
+    ];
+
+    // ---------- Phrasebook Data ----------
+    const phrasesData = {
+      hotel: [
+        { en: "Hello, I have a reservation under the name...", es: "Hola, tengo una reserva a nombre de...", jp: "こんにちは、〜の名前で予約しています。", note: "Check-in" },
+        { en: "What time is breakfast?", es: "¿A qué hora es el desayuno?", jp: "朝食は何時ですか？", note: "Useful question" },
+        { en: "Could I have the Wi-Fi password, please?", es: "¿Me puede dar la contraseña del Wi-Fi, por favor?", jp: "Wi-Fiのパスワードを教えていただけますか？", note: "Polite request: ¿Me puede...?" },
+        { en: "Could you call a taxi for me?", es: "¿Me puede pedir un taxi, por favor?", jp: "タクシーを呼んでいただけますか？", note: "Polite request" },
+        { en: "Where is the train station?", es: "¿Dónde está la estación de tren?", jp: "電車の駅はどこですか？", note: "Grammar: ¿Dónde está + place?" }
+      ],
+      train: [
+        { en: "One ticket to Seville, please.", es: "Un billete a Sevilla, por favor.", jp: "セビージャまでの切符を1枚ください。", note: "Round-trip = ida y vuelta" },
+        { en: "What time does the next train leave?", es: "¿A qué hora sale el próximo tren?", jp: "次の電車は何時に出発しますか？", note: "Grammar: ¿A qué hora...?" },
+        { en: "Which platform is it?", es: "¿Qué andén es?", jp: "何番ホームですか？", note: "andén = platform" },
+        { en: "Does this train stop at Santa Justa?", es: "¿Este tren para en Santa Justa?", jp: "この電車はサンタ・フスタ駅に止まりますか？", note: "para en = stops at" }
+      ],
+      restaurant: [
+        { en: "A table for one / two, please.", es: "Una mesa para uno / dos, por favor.", jp: "1人（2人）のテーブルをお願いします。", note: "Seating" },
+        { en: "Do you have a menu in English / with photos?", es: "¿Tiene una carta en inglés / con fotos?", jp: "英語のメニュー／写真付きのメニューはありますか？", note: "Very handy!" },
+        { en: "Still water / sparkling water, please.", es: "Agua sin gas / con gas, por favor.", jp: "普通の水／炭酸水をお願いします。", note: "Drinks" },
+        { en: "The bill, please.", es: "La cuenta, por favor.", jp: "お会計をお願いします。", note: "Classic phrase" },
+        { en: "Can I pay by card?", es: "¿Puedo pagar con tarjeta?", jp: "カードで払えますか？", note: "Grammar: ¿Puedo + verb?" }
+      ],
+      shopping: [
+        { en: "How much is this?", es: "¿Cuánto cuesta esto?", jp: "これはいくらですか？", note: "Essential" },
+        { en: "I'm just looking, thank you.", es: "Solo estoy mirando, gracias.", jp: "見ているだけです、ありがとうございます。", note: "Polite browse" },
+        { en: "Do you have a bag?", es: "¿Tiene una bolsa?", jp: "袋はありますか？", note: "Checkout" },
+        { en: "Where is the pharmacy?", es: "¿Dónde está la farmacia?", jp: "薬局はどこですか？", note: "Helpful" }
+      ],
+      compliments: [
+        { en: "Everything was delicious!", es: "¡Estaba todo delicioso!", jp: "すべてとても美味しかったです！", note: "Staff love hearing this!" },
+        { en: "Thank you for your kindness!", es: "¡Muchas gracias por su amabilidad!", jp: "ご親切に本当にありがとうございます！", note: "Warm compliment" },
+        { en: "This place is very pretty!", es: "¡Este sitio es muy bonito!", jp: "ここ、とても素敵な場所ですね！", note: "For hotels / cafes / town" },
+        { en: "You are very friendly.", es: "Usted es muy amable.", jp: "とても親切ですね。", note: "Polite (usted)" },
+        { en: "Have a wonderful day!", es: "¡Que tenga un buen día!", jp: "良い一日を！", note: "Friendly goodbye" }
+      ]
+    };
+
+    // ---------- Helpers ----------
+    let currentLang = 'en';
+    let currentCat = 'hotel';
+
+    function showToast(msg, icon = '✅') {
+      const t = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      document.getElementById('toast-icon').textContent = icon;
+      t.classList.remove('opacity-0', 'pointer-events-none');
+      setTimeout(() => t.classList.add('opacity-0', 'pointer-events-none'), 1800);
+    }
+
+    function copyText(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Copied: ' + text.slice(0, 26) + (text.length > 26 ? '…' : ''));
+      } catch (e) {
+        showToast('Could not copy', '⚠️');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (i18n[lang][key]) el.textContent = i18n[lang][key];
+      });
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        const active = btn.dataset.lang === lang;
+        btn.className = active
+          ? 'lang-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white text-orange-600 shadow-sm'
+          : 'lang-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-orange-600';
+      });
+      renderDining();
+    }
+
+    function renderDining() {
+      const list = document.getElementById('dining-list');
+      list.innerHTML = diningSpots.map(s => {
+        const desc = currentLang === 'es' ? s.descEs : currentLang === 'jp' ? s.descJp : s.descEn;
+        return `
+          <div class="bg-white rounded-3xl p-5 border border-slate-100 shadow-sm card-pop flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold">${s.dist}</span>
+                <span class="text-2xl">${s.emoji}</span>
+              </div>
+              <h3 class="font-display font-bold text-lg text-slate-900 mt-2">${s.name}</h3>
+              <p class="text-[11px] font-semibold text-emerald-600 mb-1">✓ ${s.tag}</p>
+              <p class="text-xs text-slate-600 leading-relaxed">${desc}</p>
+            </div>
+            <a href="${s.mapUrl}" target="_blank" rel="noopener"
+               class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-2xl bg-orange-50 text-orange-600 border border-orange-200 text-xs font-semibold hover:bg-orange-100 transition">
+              📍 ${i18n[currentLang].openInMaps}
+            </a>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderPhrases(cat) {
+      currentCat = cat;
+      const container = document.getElementById('phrases-container');
+      const items = phrasesData[cat] || [];
+      container.innerHTML = items.map(p => `
+        <div class="bg-white rounded-3xl p-4 sm:p-5 border border-slate-100 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="space-y-1">
+            <span class="inline-block px-2 py-0.5 rounded-full bg-sky-50 text-sky-700 text-[10px] font-bold">${p.note}</span>
+            <p class="text-sm sm:text-base font-bold text-orange-600">🇪🇸 ${p.es}</p>
+            <p class="text-xs sm:text-sm text-slate-700">🇬🇧 ${p.en}</p>
+            <p class="text-xs sm:text-sm text-slate-600">🇯🇵 ${p.jp}</p>
+          </div>
+          <button onclick="copyText('${p.es.replace(/'/g, "\\'")}')"
+            class="self-start sm:self-center shrink-0 px-3.5 py-2 rounded-2xl bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-semibold border border-amber-200 transition">
+            📋 Copy ES
+          </button>
+        </div>
+      `).join('');
+    }
+
+    // ---------- Tab Switching ----------
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        document.getElementById('tab-' + target).classList.remove('hidden');
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          b.className = b === btn
+            ? 'tab-btn whitespace-nowrap px-4 py-2 rounded-2xl text-xs sm:text-sm font-semibold bg-orange-500 text-white shadow-sm transition-all'
+            : 'tab-btn whitespace-nowrap px-4 py-2 rounded-2xl text-xs sm:text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-amber-50 transition-all';
+        });
+      });
+    });
+
+    // ---------- Language Buttons ----------
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
+    });
+
+    // ---------- Phrase Category Buttons ----------
+    document.querySelectorAll('.cat-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.cat-btn').forEach(b => {
+          b.className = b === btn
+            ? 'cat-btn px-4 py-2 rounded-2xl text-xs sm:text-sm font-semibold bg-orange-500 text-white shadow-sm'
+            : 'cat-btn px-4 py-2 rounded-2xl text-xs sm:text-sm font-semibold bg-white text-slate-600 border border-slate-200';
+        });
+        renderPhrases(btn.dataset.cat);
+      });
+    });
+
+    // ---------- Map Switcher ----------
+    const mapQueries = {
+      hotel: 'Hotel+Leflet+Valme+Dos+Hermanas+Spain',
+      train: 'Estacion+de+tren+Dos+Hermanas+Spain',
+      park: 'Parque+de+la+Alqueria+del+Pilar+Dos+Hermanas+Spain'
+    };
+    document.querySelectorAll('.map-switch').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.getElementById('gmap-frame').src =
+          `https://maps.google.com/maps?q=${mapQueries[btn.dataset.map]}&t=&z=16&ie=UTF8&iwloc=&output=embed`;
+        document.querySelectorAll('.map-switch').forEach(b => {
+          b.className = b === btn
+            ? 'map-switch px-3 py-1.5 rounded-xl text-xs font-semibold bg-sky-500 text-white shadow-sm'
+            : 'map-switch px-3 py-1.5 rounded-xl text-xs font-semibold bg-sky-50 text-sky-700 hover:bg-sky-100';
+        });
+      });
+    });
+
+    // ---------- EUR ⇄ JPY Converter ----------
+    const rateInput = document.getElementById('rate-input');
+    const eurInput = document.getElementById('eur-input');
+    const jpyInput = document.getElementById('jpy-input');
+
+    function updateFromEur() {
+      const rate = parseFloat(rateInput.value) || 172.61;
+      const eur = parseFloat(eurInput.value) || 0;
+      jpyInput.value = Math.round(eur * rate);
+    }
+    function updateFromJpy() {
+      const rate = parseFloat(rateInput.value) || 172.61;
+      const jpy = parseFloat(jpyInput.value) || 0;
+      eurInput.value = (jpy / rate).toFixed(2);
+    }
+    eurInput.addEventListener('input', updateFromEur);
+    jpyInput.addEventListener('input', updateFromJpy);
+    rateInput.addEventListener('input', updateFromEur);
+
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        eurInput.value = btn.dataset.eur;
+        updateFromEur();
+      });
+    });
+
+    // ---------- Gemini API Live Tri-Lingual Translator ----------
+    document.getElementById('trans-clear').addEventListener('click', () => {
+      document.getElementById('trans-input').value = '';
+      document.getElementById('trans-result').classList.add('hidden');
+    });
+
+    document.getElementById('trans-btn').addEventListener('click', async () => {
+      const text = document.getElementById('trans-input').value.trim();
+      if (!text) {
+        showToast('Please enter a phrase first', '✏️');
+        return;
+      }
+      const loading = document.getElementById('trans-loading');
+      const resultBox = document.getElementById('trans-result');
+      loading.classList.remove('hidden');
+      resultBox.classList.add('hidden');
+
+      try {
+        const apiKey = "";
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+        const payload = {
+          contents: [{
+            parts: [{
+              text: `Translate the following text into natural, polite English, Spanish (Spain), and Japanese. Return ONLY valid JSON with keys "en", "es", "jp". Text: "${text}"`
+            }]
+          }],
+          generationConfig: {
+            responseMimeType: "application/json",
+            responseSchema: {
+              type: "OBJECT",
+              properties: {
+                en: { type: "STRING" },
+                es: { type: "STRING" },
+                jp: { type: "STRING" }
+              },
+              required: ["en", "es", "jp"]
+            }
+          }
+        };
+        const resp = await fetch(apiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await resp.json();
+        const jsonText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (jsonText) {
+          const parsed = JSON.parse(jsonText);
+          document.getElementById('res-en').textContent = parsed.en;
+          document.getElementById('res-es').textContent = parsed.es;
+          document.getElementById('res-jp').textContent = parsed.jp;
+          resultBox.classList.remove('hidden');
+        } else {
+          throw new Error('Unexpected response');
+        }
+      } catch (err) {
+        showToast('Translation unavailable offline — try again!', '⚠️');
+      } finally {
+        loading.classList.add('hidden');
+      }
+    });
+
+    // ---------- Initial Render ----------
+    renderDining();
+    renderPhrases('hotel');
+    updateFromEur();
+  </script>
+</body>
+</html>
